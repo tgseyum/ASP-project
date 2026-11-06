@@ -41,6 +41,7 @@ public class AccountController : Controller
         }
 
         var normalizedUsername = model.Username.Trim().ToUpperInvariant();
+        
         var account = await _context.Logins
             .SingleOrDefaultAsync(login => login.NormalizedUsername == normalizedUsername);
 

@@ -36,6 +36,7 @@ builder.Services.AddAuthentication("ApplicationCookie")
         // Redirect unauthenticated users to the Login page
         // when they try to access a protected page.
         options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
 
         // Prevent client-side JavaScript from accessing the authentication cookie.
         options.Cookie.HttpOnly = true;
@@ -56,6 +57,7 @@ builder.Services.AddAuthentication("ApplicationCookie")
 //
 // IPasswordHasher<LoginAccount> is the interface.
 // PasswordHasher<LoginAccount> is the implementation.
+
 builder.Services.AddScoped<IPasswordHasher<LoginAccount>,
     PasswordHasher<LoginAccount>>();
 
