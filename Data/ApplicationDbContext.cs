@@ -25,8 +25,7 @@ namespace myproject.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<LoginAccount>()
-                .HasIndex(account => account.NormalizedUsername)
-                .IsUnique();
+                .HasIndex(account => account.NormalizedUsername).IsUnique();
 
             modelBuilder.Entity<LoginAccount>()
                 .HasIndex(account => account.NormalizedEmail)
@@ -34,3 +33,8 @@ namespace myproject.Data
         }
     }
 }
+
+//John  , join , JOHN 
+// Stigistb@gmail.com
+// ABC123xyz@gmail.com
+//abcD123ZMN@gmail.com  //AAMBCD123ZMN

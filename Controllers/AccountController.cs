@@ -42,9 +42,12 @@ public class AccountController : Controller
 
         var normalizedUsername = model.Username.Trim().ToUpperInvariant();
         
+        //sync   -one->two->three
+        //async f1,f2, f3 ..sameitme f1 second , f2 logn, f3 first
         var account = await _context.Logins
             .SingleOrDefaultAsync(login => login.NormalizedUsername == normalizedUsername);
 
+        //something ? do this : null or do something else
         var passwordVerification = account is null
             ? PasswordVerificationResult.Failed
             : _passwordHasher.VerifyHashedPassword(account, account.PasswordHash, model.Password);
@@ -101,6 +104,7 @@ public class AccountController : Controller
 
         var normalizedUsername = model.Username.Trim().ToUpperInvariant();
         var normalizedEmail = model.Email.Trim().ToUpperInvariant();
+
         if (await _context.Logins.AnyAsync(account =>
                 account.NormalizedUsername == normalizedUsername ||
                 account.NormalizedEmail == normalizedEmail))
@@ -116,6 +120,7 @@ public class AccountController : Controller
             Email = model.Email.Trim(),
             NormalizedEmail = normalizedEmail
         };
+        
         account.PasswordHash = _passwordHasher.HashPassword(account, model.Password);
 
         _context.Logins.Add(account);
