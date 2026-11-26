@@ -12,6 +12,7 @@ The login implementation was updated from a hard-coded demo username and passwor
 - Protected student, course, and enrollment pages check the authenticated user instead of checking a demo session value.
 - Usernames and email addresses are normalized and have unique database indexes.
 - The SQLite `Logins` table was added through an EF Core migration.
+- A follow-up migration adds authentication fields and the `UserProfiles` table to the existing database schema.
 
 ## Files created
 
@@ -19,6 +20,7 @@ The login implementation was updated from a hard-coded demo username and passwor
 - `Views/Account/Register.cshtml` — registration form and validation messages.
 - `Migrations/20261025031828_AddLoginAccounts.cs` — creates the `Logins` table and unique indexes.
 - `Migrations/20261025031828_AddLoginAccounts.Designer.cs` — EF Core migration metadata.
+- `Migrations/20261126203345_AddLoginAuthenticationFields.cs` — adds authentication columns and creates the related `UserProfiles` table.
 - `README.md` — project and change summary.
 
 ## Files updated

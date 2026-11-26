@@ -56,8 +56,28 @@
         Create an account
     </a>
 
-</form>
 
+</form>
+<hr class="my-4" />
+
+<form asp-controller="Account"
+      asp-action="GoogleLogin"
+      method="get">
+
+    <button type="submit"
+            class="btn btn-outline-dark w-100">
+
+        Sign in with Google
+
+    </button>
+
+</form>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

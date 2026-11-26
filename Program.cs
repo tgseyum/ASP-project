@@ -10,6 +10,9 @@ using myproject.Data;
 // Import the LoginAccount model from the Models folder.
 using myproject.Models;
 
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 
 // Create the application builder.
 // The builder is used to register services and configure the application.
@@ -30,23 +33,64 @@ builder.Services.AddControllersWithViews();
 
 // Register cookie-based authentication.
 // "ApplicationCookie" is the name of the authentication scheme.
-builder.Services.AddAuthentication("ApplicationCookie")
-    .AddCookie("ApplicationCookie", options =>
+// builder.Services.AddAuthentication("ApplicationCookie")
+//     .AddCookie("ApplicationCookie", options =>
+//     {
+//         // Redirect unauthenticated users to the Login page
+//         // when they try to access a protected page.
+//         options.LoginPath = "/Account/Login";
+//         options.AccessDeniedPath = "/Account/AccessDenied";
+
+//         // Prevent client-side JavaScript from accessing the authentication cookie.
+//         options.Cookie.HttpOnly = true;
+
+//         // Allow the authentication cookie to be stored
+//         // even when the user has not explicitly accepted cookie consent.
+//         options.Cookie.IsEssential = true;
+//     });
+
+//Google Auth setup
+builder.Services
+    .AddAuthentication(options =>
     {
-        // Redirect unauthenticated users to the Login page
-        // when they try to access a protected page.
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.DefaultScheme =
+            CookieAuthenticationDefaults.AuthenticationScheme;
 
-        // Prevent client-side JavaScript from accessing the authentication cookie.
-        options.Cookie.HttpOnly = true;
+        options.DefaultChallengeScheme =
+            CookieAuthenticationDefaults.AuthenticationScheme;
+    })
+    .AddCookie(
+        CookieAuthenticationDefaults.AuthenticationScheme,
+        options =>
+        {
+            options.LoginPath = "/Account/Login";
+            options.AccessDeniedPath = "/Account/AccessDenied";
 
-        // Allow the authentication cookie to be stored
-        // even when the user has not explicitly accepted cookie consent.
-        options.Cookie.IsEssential = true;
-    });
+            options.Cookie.HttpOnly = true;
+            options.Cookie.IsEssential = true;
 
+            options.Cookie.SecurePolicy =
+                CookieSecurePolicy.Always;
 
+            options.SlidingExpiration = true;
+            options.ExpireTimeSpan =
+                TimeSpan.FromMinutes(30);
+        })
+    .AddCookie("External")
+    .AddGoogle(
+        GoogleDefaults.AuthenticationScheme,
+        options =>
+        {
+            options.ClientId =
+                builder.Configuration["Authentication:Google:ClientId"]!;
+
+            options.ClientSecret =
+                builder.Configuration["Authentication:Google:ClientSecret"]!;
+
+            options.SignInScheme = "External";
+            options.CallbackPath = "/signin-google";
+            options.SaveTokens = false;
+        });
 // --------------------------------------------------
 // 3. Register Password Hashing Service
 // --------------------------------------------------
