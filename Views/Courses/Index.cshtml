@@ -1,115 +1,82 @@
-@* @model IEnumerable<myproject.Models.Course>
-
-<h2>Course List</h2>
-
-<p>
-    <a asp-controller="Courses" asp-action="Create">Add New Course</a>
-</p>
-
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Course Code</th>
-            <th>Course Name</th>
-            <th>Instructor</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var course in Model)
-        {
-            <tr>
-                <td>@course.Id</td>
-                <td>@course.CourseCode</td>
-                <td>@course.CourseName</td>
-                <td>@course.Instructor</td>
-            </tr>
-        }
-    </tbody>
-</table> *@
-
-
 @model IEnumerable<myproject.Models.Course>
 
 @{
-    // Set the page title
-    ViewData["Title"] = "Course List";
+    ViewData["Title"] = "Courses";
+    var courses = Model.ToList();
 }
 
-<h2>Course List</h2>
-
-<!-- Link to the form for adding a new course -->
-<p>
+<section class="page-heading">
+    <div>
+        <span class="eyebrow"><svg class="icon"><use href="#icon-book" /></svg>Academic catalog</span>
+        <h1>Courses</h1>
+        <p>Browse the course catalog and explore the classes available this term.</p>
+    </div>
     <a asp-controller="Courses" asp-action="Create" class="btn btn-primary">
-        Add New Course
+        <svg class="icon"><use href="#icon-plus" /></svg>Add course
     </a>
-</p>
+</section>
 
-<!-- Display course information in an HTML table -->
-<!-- The id courseTable is used by JavaScript to initialize DataTables -->
-<table id="courseTable" class="table table-bordered table-striped">
+<section class="table-card">
+    @if (courses.Count == 0)
+    {
+        <div class="empty-state">
+            <span class="empty-icon"><svg class="icon"><use href="#icon-book" /></svg></span>
+            <h3>The catalog is empty</h3>
+            <p>Add a course to make it available for student enrollment.</p>
+            <a asp-controller="Courses" asp-action="Create" class="btn btn-primary"><svg class="icon"><use href="#icon-plus" /></svg>Add a course</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-toolbar">
+            <p>Course catalog</p>
+            <span class="eyebrow mb-0">@courses.Count course@(courses.Count == 1 ? "" : "s")</span>
+        </div>
+        <div class="table-responsive">
+            <table id="courseTable" class="table">
+                <thead>
+                    <tr>
+                        <th>Course ID</th>
+                        <th>Course code</th>
+                        <th>Course name</th>
+                        <th>Instructor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var course in courses)
+                    {
+                        <tr>
+                            <td class="record-id">@course.Id</td>
+                            <td><span class="badge text-bg-light">@course.CourseCode</span></td>
+                            <td class="record-name">@course.CourseName</td>
+                            <td>@course.Instructor</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
 
-    <!-- Define the table column headings -->
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Course Code</th>
-            <th>Course Name</th>
-            <th>Instructor</th>
-        </tr>
-    </thead>
-
-    <!-- Display course records retrieved from the controller -->
-    <tbody>
-        @foreach (var course in Model)
-        {
-            // Repeat one table row for each course
-            <tr>
-                <td>@course.Id</td>
-                <td>@course.CourseCode</td>
-                <td>@course.CourseName</td>
-                <td>@course.Instructor</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<!-- Load the DataTables CSS to style the table controls -->
 @section Styles {
-    <link rel="stylesheet"
-          href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css" />
 }
 
 @section Scripts {
-
-    <!-- Load jQuery because this example uses jQuery syntax -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-    <!-- Load the DataTables JavaScript library -->
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
-
     <script>
-        // Wait until the HTML document is fully loaded
-        $(document).ready(function () {
-
-            // Find the HTML table by its ID and activate DataTables
-            $('#courseTable').DataTable({
-
-                // Enable page navigation
-                paging: true,
-
-                // Enable the search box
-                searching: true,
-
-                // Allow sorting by clicking column headings
-                ordering: true,
-
-                // Display five course records per page by default
-                pageLength: 5,
-
-                // Allow users to select the number of records per page
-                lengthMenu: [5, 10, 25, 50]
-            });
+        $(function () {
+            const table = document.getElementById("courseTable");
+            if (table) {
+                $(table).DataTable({
+                    paging: true,
+                    searching: true,
+                    ordering: true,
+                    pageLength: 5,
+                    lengthMenu: [5, 10, 25, 50]
+                });
+            }
         });
     </script>
 }

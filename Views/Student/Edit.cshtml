@@ -4,9 +4,18 @@
     ViewData["Title"] = "Edit Student";
 }
 
-<h1>Edit Student</h1>
+<section class="page-heading">
+    <div>
+        <span class="eyebrow"><svg class="icon"><use href="#icon-students" /></svg>Student directory · ID @Model.Id</span>
+        <h1>Edit student</h1>
+        <p>Update this student's name or academic program.</p>
+    </div>
+</section>
 
-<form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="studentForm">
+<div class="form-card">
+    <h2>Student information</h2>
+    <p>Make your changes below and save when you're done.</p>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="studentForm">
     <!-- Keep the record ID when submitting the form. The server must still verify it. -->
     <input type="hidden" asp-for="Id" />
 
@@ -16,19 +25,22 @@
         <label asp-for="Name" class="form-label"></label>
         <input asp-for="Name" class="form-control" />
         <span asp-validation-for="Name" class="text-danger"></span>
-        <span id="nameError" class="text-danger"></span>
+        <span id="nameError" class="validation-message text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Program" class="form-label"></label>
         <input asp-for="Program" class="form-control" />
         <span asp-validation-for="Program" class="text-danger"></span>
-        <span id="programError" class="text-danger"></span>
+        <span id="programError" class="validation-message text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Save Changes</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-</form>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-action="Index" class="btn btn-quiet">Cancel</a>
+    </div>
+    </form>
+</div>
 
 @section Scripts {
     @{

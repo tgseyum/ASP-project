@@ -1,83 +1,58 @@
 @model myproject.Models.LoginViewModel
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign in";
 }
 
-<h1>Login</h1>
-
-<form asp-controller="Account"
-      asp-action="Login"
-      method="post">
-    <input asp-for="ReturnUrl" type="hidden" />
-
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger">
+<section class="auth-layout">
+    <aside class="auth-aside">
+        <a class="brand-lockup" asp-controller="Student" asp-action="Index">
+            <span class="brand-mark"><svg class="icon"><use href="#icon-campus" /></svg></span>
+            <span><strong>Campus</strong><small>Student services</small></span>
+        </a>
+        <div class="auth-promo">
+            <span class="eyebrow"><svg class="icon"><use href="#icon-shield" /></svg>Your campus, connected</span>
+            <h2>Make your next move count.</h2>
+            <p>Sign in to manage student records, explore courses, and stay on top of enrollment.</p>
+        </div>
+        <div class="auth-proof"><svg class="icon"><use href="#icon-lock" /></svg>Secure access to your student services</div>
+    </aside>
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Enter your details to sign in to your account.</p>
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger" role="alert">@TempData["ErrorMessage"]</div>
+            }
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Your username" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Your password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Sign in <svg class="icon"><use href="#icon-arrow" /></svg></button>
+            </form>
+            <div class="auth-divider">or continue with</div>
+            <form asp-controller="Account" asp-action="GoogleLogin" method="get">
+                <button type="submit" class="btn btn-quiet w-100 py-2">Continue with Google</button>
+            </form>
+            <p class="auth-footer">New to Campus? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+        </div>
     </div>
+</section>
 
-    <div class="mb-3">
-        <label asp-for="Username"
-               class="form-label">
-        </label>
-
-        <input asp-for="Username"
-               class="form-control"
-               autocomplete="username" />
-
-        <span asp-validation-for="Username"
-              class="text-danger">
-        </span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Password"
-               class="form-label">
-        </label>
-
-        <input asp-for="Password"
-               class="form-control"
-               autocomplete="current-password" />
-
-        <span asp-validation-for="Password"
-              class="text-danger">
-        </span>
-    </div>
-
-    <div class="form-check mb-3">
-        <input asp-for="RememberMe" class="form-check-input" />
-        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
-    </div>
-
-    <button type="submit"
-            class="btn btn-primary">
-        Login
-    </button>
-    <a asp-controller="Account" asp-action="Register" class="btn btn-link">
-        Create an account
-    </a>
-
-
-</form>
-<hr class="my-4" />
-
-<form asp-controller="Account"
-      asp-action="GoogleLogin"
-      method="get">
-
-    <button type="submit"
-            class="btn btn-outline-dark w-100">
-
-        Sign in with Google
-
-    </button>
-
-</form>
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ErrorMessage"]
-    </div>
-}
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

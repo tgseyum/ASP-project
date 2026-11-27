@@ -1,27 +1,43 @@
-
 @model myproject.Models.Enrollment
 
-<h2>Enroll Student in Course</h2>
+@{
+    ViewData["Title"] = "Create Enrollment";
+}
 
-<form asp-controller="Enrollment" asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
-
-    <div class="mb-3">
-        <label asp-for="StudentId" class="form-label">Student ID</label>
-        <input asp-for="StudentId" class="form-control" />
-        <span asp-validation-for="StudentId" class="text-danger"></span>
+<section class="page-heading">
+    <div>
+        <span class="eyebrow"><svg class="icon"><use href="#icon-clipboard" /></svg>Course registration</span>
+        <h1>Enroll a student</h1>
+        <p>Connect a student with a course using their record IDs.</p>
     </div>
+</section>
 
-    <div class="mb-3">
-        <label asp-for="CourseId" class="form-label">Course ID</label>
-        <input asp-for="CourseId" class="form-control" />
-        <span asp-validation-for="CourseId" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Enroll Student</button>
-    <a asp-controller="Enrollment" asp-action="Index"
-       class="btn btn-secondary">Cancel</a>
-</form>
+<div class="form-card narrow">
+    <h2>Enrollment details</h2>
+    <p>Enter the student and course IDs to create this enrollment.</p>
+    <form asp-controller="Enrollment" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="StudentId" class="form-label">Student ID</label>
+            <input asp-for="StudentId" class="form-control" inputmode="numeric" placeholder="Enter student ID" />
+            <span asp-validation-for="StudentId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CourseId" class="form-label">Course ID</label>
+            <input asp-for="CourseId" class="form-control" inputmode="numeric" placeholder="Enter course ID" />
+            <span asp-validation-for="CourseId" class="text-danger"></span>
+        </div>
+        <div class="notice mb-4">
+            <svg class="icon"><use href="#icon-alert" /></svg>
+            <span>Check the student and course IDs in their respective lists before submitting.</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary"><svg class="icon"><use href="#icon-clipboard" /></svg>Create enrollment</button>
+            <a asp-controller="Enrollment" asp-action="Index" class="btn btn-quiet">Cancel</a>
+        </div>
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -1,41 +1,54 @@
 @model myproject.Models.RegisterViewModel
 
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Create account";
 }
 
-<h1>Create an account</h1>
-
-<form asp-controller="Account" asp-action="Register" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-    <div class="mb-3">
-        <label asp-for="Username" class="form-label"></label>
-        <input asp-for="Username" class="form-control" autocomplete="username" />
-        <span asp-validation-for="Username" class="text-danger"></span>
+<section class="auth-layout">
+    <aside class="auth-aside">
+        <a class="brand-lockup" asp-controller="Student" asp-action="Index">
+            <span class="brand-mark"><svg class="icon"><use href="#icon-campus" /></svg></span>
+            <span><strong>Campus</strong><small>Student services</small></span>
+        </a>
+        <div class="auth-promo">
+            <span class="eyebrow"><svg class="icon"><use href="#icon-students" /></svg>Start here</span>
+            <h2>Your campus life, all in one place.</h2>
+            <p>Create an account to access course information and manage your student services with ease.</p>
+        </div>
+        <div class="auth-proof"><svg class="icon"><use href="#icon-shield" /></svg>Your information stays protected</div>
+    </aside>
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h1>Create your account</h1>
+            <p class="auth-subtitle">A few details and you're ready to get started.</p>
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Choose a username" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Create a password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Enter your password again" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Create account <svg class="icon"><use href="#icon-arrow" /></svg></button>
+            </form>
+            <p class="auth-footer">Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a></p>
+        </div>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" autocomplete="email" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Password" class="form-label"></label>
-        <input asp-for="Password" class="form-control" autocomplete="new-password" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="ConfirmPassword" class="form-label"></label>
-        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
-        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Register</button>
-    <a asp-action="Login" class="btn btn-link">Already registered? Login</a>
-</form>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

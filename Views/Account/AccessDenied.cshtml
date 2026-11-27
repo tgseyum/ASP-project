@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow"><svg class="icon"><use href="#icon-shield" /></svg>Account permissions</span>
+        <h1>Access is restricted</h1>
+        <p>Your account doesn't have permission to view this page.</p>
+    </div>
+</section>
+
+<div class="form-card narrow">
+    <div class="notice mb-4">
+        <svg class="icon"><use href="#icon-lock" /></svg>
+        <span>If you believe you should have access, contact your campus administrator.</span>
+    </div>
+    <a asp-controller="Student" asp-action="Index" class="btn btn-primary">Return to student services <svg class="icon"><use href="#icon-arrow" /></svg></a>
+</div>

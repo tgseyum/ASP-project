@@ -1,8 +1,33 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Student services";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-panel">
+    <span class="eyebrow"><svg class="icon"><use href="#icon-campus" /></svg>Welcome to Campus</span>
+    <h1>Your student journey, made simpler.</h1>
+    <p>Find courses, keep student information organized, and make enrollment easier with one clear place to manage it all.</p>
+    <a asp-controller="Student" asp-action="Index" class="btn">
+        Explore student services <svg class="icon"><use href="#icon-arrow" /></svg>
+    </a>
+</section>
+
+<section class="feature-grid" aria-label="Campus services">
+    <article class="feature-card">
+        <span class="feature-icon"><svg class="icon"><use href="#icon-students" /></svg></span>
+        <h3>Student directory</h3>
+        <p>Keep student records and program details organized and easy to find.</p>
+        <a asp-controller="Student" asp-action="Index" class="btn btn-link px-0 mt-2">View students <svg class="icon"><use href="#icon-arrow" /></svg></a>
+    </article>
+    <article class="feature-card">
+        <span class="feature-icon"><svg class="icon"><use href="#icon-book" /></svg></span>
+        <h3>Course catalog</h3>
+        <p>Explore available courses and see the instructors leading each one.</p>
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-link px-0 mt-2">Browse courses <svg class="icon"><use href="#icon-arrow" /></svg></a>
+    </article>
+    <article class="feature-card">
+        <span class="feature-icon"><svg class="icon"><use href="#icon-clipboard" /></svg></span>
+        <h3>Course enrollment</h3>
+        <p>Review and manage the connections between students and courses.</p>
+        <a asp-controller="Enrollment" asp-action="Index" class="btn btn-link px-0 mt-2">View enrollments <svg class="icon"><use href="#icon-arrow" /></svg></a>
+    </article>
+</section>
