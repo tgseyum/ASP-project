@@ -115,16 +115,22 @@ builder.Services.AddScoped<IPasswordHasher<LoginAccount>,
 //
 // "student.db" is the SQLite database file.
 // Entity Framework Core uses this context to interact with the database.
+// builder.Services.AddDbContext<ApplicationDbContext>(options =>
+//     options.UseSqlite("Data Source=student.db"));
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite("Data Source=student.db"));
-
-
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 // --------------------------------------------------
 // 5. Build the Application
 // --------------------------------------------------
 
 // Build the application using the registered services and configurations.
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    db.Database.Migrate();
+}
 
 
 // --------------------------------------------------
@@ -148,7 +154,12 @@ if (!app.Environment.IsDevelopment())
 // --------------------------------------------------
 
 // Redirect HTTP requests to HTTPS.
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 
 // Enable serving static files such as CSS, JavaScript and images.
 app.UseStaticFiles();
